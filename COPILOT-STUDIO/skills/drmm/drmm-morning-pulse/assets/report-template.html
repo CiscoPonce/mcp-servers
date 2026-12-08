@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morning Pulse: Clouds Above IT, Tue 29 Sep 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#18222D; --ink-2:#4E5D6C; --ink-3:#7F8C99;
+  --rule:#D5DCE3; --red:#BF2F38; --red-soft:#F7E3E4; --amber:#B9771A; --amber-soft:#F6EBD8;
+  --steel:#3D6A8E; --steel-soft:#E1EAF2; --ok:#2E7766; --track:#E3E8ED;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A22; --surface:#1A242E; --ink:#E6ECF1; --ink-2:#A6B3BF; --ink-3:#74838F;
+    --rule:#2B3743; --red:#E8636A; --red-soft:#3A2226; --amber:#E2A54C; --amber-soft:#382C1A;
+    --steel:#7FA9CB; --steel-soft:#1F3040; --ok:#5FB8A2; --track:#26313C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A22; --surface:#1A242E; --ink:#E6ECF1; --ink-2:#A6B3BF; --ink-3:#74838F;
+  --rule:#2B3743; --red:#E8636A; --red-soft:#3A2226; --amber:#E2A54C; --amber-soft:#382C1A;
+  --steel:#7FA9CB; --steel-soft:#1F3040; --ok:#5FB8A2; --track:#26313C;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.15}
+h2{font-size:1.35rem;font-variation-settings:"wdth" 80;letter-spacing:-.005em}
+p{margin:0}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem}
+.num{font-variant-numeric:tabular-nums}
+
+/* Verdict */
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:stretch;
+  background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+.verdict .flag{background:var(--red);color:#fff;padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between;min-width:190px}
+.verdict .flag .word{font-size:4.2rem;font-weight:800;font-variation-settings:"wdth" 62;line-height:.9;letter-spacing:.01em}
+.verdict.amber .flag{background:var(--amber)}
+.verdict.green .flag{background:var(--ok)}
+.verdict .flag .sub{font-size:.85rem;opacity:.9}
+.verdict .body{padding:22px 26px 22px 0;display:flex;flex-direction:column;gap:14px}
+.verdict .acct{font-size:.95rem;color:var(--ink-2)}
+.verdict .headline{font-size:1.45rem;font-weight:650;font-variation-settings:"wdth" 88;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:auto;padding-top:6px;border-top:1px solid var(--rule)}
+.stat{padding-top:10px}
+.stat b{display:block;font-size:1.5rem;font-variation-settings:"wdth" 75;font-weight:700}
+.stat span{font-size:.8rem;color:var(--ink-2)}
+.stat.good b{color:var(--ok)}
+
+/* Delivery warning */
+.warn{margin-top:16px;display:flex;gap:14px;align-items:flex-start;background:var(--amber-soft);
+  border-left:4px solid var(--amber);border-radius:6px 10px 10px 6px;padding:14px 18px}
+.warn .ico{font-size:1.2rem;line-height:1.3}
+.warn b{font-weight:650}
+
+section{margin-top:40px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+
+/* Timeline */
+.timeline{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 22px 22px}
+.axis{position:relative;height:18px;margin:0 0 6px;font-size:.75rem;color:var(--ink-3)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.track{display:flex;gap:4px;height:58px}
+.blk{border-radius:8px;padding:8px 12px;color:#fff;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden}
+.blk b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variation-settings:"wdth" 82}
+.blk span{font-size:.75rem;opacity:.9;white-space:nowrap}
+.blk.b1{flex:4;background:var(--red)}
+.blk.b2{flex:1;background:#8E3A5A}
+.blk.b3{flex:1;background:var(--steel)}
+.cap{margin-top:10px;font-size:.85rem;color:var(--ink-2)}
+
+.plan{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.card.p1{border-top:4px solid var(--red)}
+.card.p2{border-top:4px solid #8E3A5A}
+.card.p3{border-top:4px solid var(--steel)}
+.card .top{display:flex;gap:12px;align-items:baseline}
+.card .step{font-size:2rem;font-weight:800;font-variation-settings:"wdth" 62;color:var(--ink-3);line-height:1}
+.card h3{font-size:1.1rem;font-variation-settings:"wdth" 85}
+.card .site{font-size:.85rem;color:var(--ink-2)}
+.card .why{font-size:.875rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:10px}
+.facts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.facts li{padding-left:14px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
+.facts li.hot::before{background:var(--red)}
+.tickets{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tk{font-size:.78rem;padding:3px 8px;border-radius:5px;background:var(--steel-soft);color:var(--steel);font-variant-numeric:tabular-nums}
+.tk.none{background:var(--red-soft);color:var(--red)}
+
+/* Risk table */
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font-weight:600;font-size:.8rem;color:var(--ink-2);text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule)}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:middle;font-size:.92rem}
+tr:last-child td{border-bottom:0}
+td.rank{font-weight:700;color:var(--ink-3);width:36px;font-variant-numeric:tabular-nums}
+td.dev b{font-weight:650;display:block}
+td.dev span{font-size:.8rem;color:var(--ink-2)}
+.sig{display:inline-block;font-size:.76rem;padding:2px 8px;border-radius:20px;margin:2px 4px 2px 0;font-weight:550}
+.sig.disk{background:var(--red-soft);color:var(--red)}
+.sig.bak{background:var(--amber-soft);color:var(--amber)}
+.sig.ntfs{background:var(--steel-soft);color:var(--steel)}
+.sig.ad{background:var(--steel-soft);color:var(--steel)}
+.age{display:flex;align-items:center;gap:10px;min-width:180px}
+.age .bar{flex:1;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.age .bar i{display:block;height:100%;background:var(--ink-3);border-radius:4px}
+.age .bar i.fresh{background:var(--red)}
+.age em{font-style:normal;font-size:.82rem;color:var(--ink-2);width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.status{font-size:.8rem;font-weight:600;white-space:nowrap}
+.status.in{color:var(--ok)}
+.status.out{color:var(--ink-3);font-weight:500}
+
+/* Two col */
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+.panel h3{font-size:1.05rem;margin-bottom:12px;font-variation-settings:"wdth" 85}
+
+.off{display:flex;flex-direction:column;gap:9px}
+.offrow{display:grid;grid-template-columns:150px 1fr 54px;gap:12px;align-items:center;font-size:.88rem}
+.offrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offbar{height:14px;background:var(--track);border-radius:3px;overflow:hidden;display:flex}
+.offbar i{display:block;height:100%;background:var(--ink-2)}
+.offbar i.all{background:var(--red)}
+.offrow .ct{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.legend{margin-top:14px;font-size:.82rem;color:var(--ink-2);display:flex;gap:16px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--ink-2)}
+.legend span.all::before{background:var(--red)}
+.note{margin-top:14px;font-size:.88rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+
+.defer{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.defer li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:.9rem}
+.defer li:last-child{border-bottom:0}
+.defer .r{color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums}
+.defer b{font-weight:650}
+.defer .route{font-size:.8rem;color:var(--steel)}
+
+.flap{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.flapcard{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.flapcard .big{font-size:2.4rem;font-weight:800;font-variation-settings:"wdth" 62;line-height:1}
+.flapcard .big small{font-size:1rem;font-weight:500;color:var(--ink-2);font-variation-settings:"wdth" 100;margin-left:6px}
+.flapcard h3{font-size:1rem;margin:10px 0 4px}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--track)}
+.dots i.on{background:var(--amber)}
+
+details{background:var(--surface);border:1px solid var(--rule);border-radius:12px;margin-top:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.2rem;color:var(--ink-3);font-weight:400}
+details[open] summary::after{content:"\2212"}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--steel);outline-offset:2px;border-radius:6px}
+.dq{list-style:none;margin:0;padding:0 18px 16px;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.dq li b{font-weight:650}
+.cov{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px 18px}
+.cov div{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:.85rem}
+.cov b{display:block;font-size:1.05rem}
+.cov .partial b{color:var(--amber)}
+
+footer{margin-top:36px;font-size:.8rem;color:var(--ink-3)}
+
+@media (max-width:860px){
+  .plan,.grid2{grid-template-columns:1fr}
+  .cov{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .verdict{grid-template-columns:1fr;gap:0}
+  .verdict .flag{flex-direction:row;align-items:flex-end;gap:16px;min-width:0}
+  .verdict .flag .word{font-size:3.2rem}
+  .verdict .body{padding:18px 20px}
+  .verdict .headline{font-size:1.2rem}
+  .blk span{display:none}
+  .offrow{grid-template-columns:110px 1fr 46px}
+  .flap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .blk{animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+  .blk.b2{animation-delay:.12s}.blk.b3{animation-delay:.22s}
+  @keyframes grow{from{opacity:0;transform:scaleX(.6);transform-origin:left}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="verdict red">
+    <div class="flag">
+      <div class="word">Red</div>
+      <div class="sub">Run Tue 29 Sep 2026<br>Data through 09:33 EDT</div>
+    </div>
+    <div class="body">
+      <p class="acct">Morning Pulse for Clouds Above IT</p>
+      <h1 class="headline">CAIT-AZ-SQL at Azure Securities is at 1.4% free disk, and its backups paused again overnight. Nine more servers carry standing tier-2 signals.</h1>
+      <div class="stats">
+        <div class="stat"><b class="num">22</b><span>sites</span></div>
+        <div class="stat"><b class="num">180</b><span>devices</span></div>
+        <div class="stat"><b class="num">128</b><span>infrastructure</span></div>
+        <div class="stat"><b class="num">10</b><span>servers at risk</span></div>
+        <div class="stat good"><b class="num">0</b><span>new overnight drops</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="warn" role="note">
+    <div class="ico" aria-hidden="true">⚠️</div>
+    <p><b>Alerts may not have reached anyone overnight.</b> Every alert in the window shows the outbound webhook failing: HTTP 500 on each attempt, ending in HTTP 401 Unauthorized, first seen Mon 12:51. A 401 points to an expired credential. This sits at #11 in the deferred list as a 30-minute fix.</p>
+  </div>
+
+  <section aria-labelledby="h-plan">
+    <div class="sec-head">
+      <h2 id="h-plan">The first 3 hours</h2>
+      <p class="small muted">1 technician, 3.0 of 3.0 hours used</p>
+    </div>
+
+    <div class="timeline">
+      <div class="axis" aria-hidden="true">
+        <span style="left:0">0h</span><span style="left:33.3%">1h</span><span style="left:66.6%">2h</span><span style="left:100%">3h</span>
+      </div>
+      <div class="track" role="img" aria-label="Plan timeline: CAIT-AZ-SQL for 2 hours, then NOR-FIPS-SVR for 30 minutes, then NORLAB-EPBV2-WEB for 30 minutes">
+        <div class="blk b1"><b>CAIT-AZ-SQL</b><span>Session, 2h</span></div>
+        <div class="blk b2"><b>NOR-FIPS-SVR</b><span>30m</span></div>
+        <div class="blk b3"><b>NORLAB-EPBV2-WEB</b><span>30m</span></div>
+      </div>
+      <p class="cap">Seven more servers and the alert delivery fault were dropped for capacity, not because they are low risk.</p>
+    </div>
+
+    <div class="plan">
+      <article class="card p1">
+        <div class="top"><span class="step">1</span><div><h3>CAIT-AZ-SQL</h3><p class="site">Azure Securities, 2-hour session</p></div></div>
+        <ul class="facts">
+          <li class="hot">C: at 1.4% free, open since Fri 25 Sep</li>
+          <li class="hot">Endpoint Backup paused Mon 19:28 and again Tue 07:22; 14 pauses since at least Sat 26 Sep 23:52</li>
+          <li>September CU failed with 0x80070070 (disk full) on Fri 18 Sep</li>
+          <li>Check whether the pause is disk-driven before touching the backup agent</li>
+        </ul>
+        <p class="why">Only server with two tier-2 signals, and one fired this morning.</p>
+        <div class="tickets"><span class="tk">T20260925.0018 disk</span><span class="tk">T20260918.0015 patch</span><span class="tk none">Backup pause: no ticket</span></div>
+      </article>
+      <article class="card p2">
+        <div class="top"><span class="step">2</span><div><h3>NOR-FIPS-SVR</h3><p class="site">Clouds Above IT, 30 minutes</p></div></div>
+        <ul class="facts">
+          <li class="hot">C: at 0.8% free</li>
+          <li>Clear it back above 5% before services stop</li>
+        </ul>
+        <p class="why">Disk nearly full; most recent single-signal tier-2 item (Thu 24 Sep).</p>
+        <div class="tickets"><span class="tk">T20260924.0133</span></div>
+      </article>
+      <article class="card p3">
+        <div class="top"><span class="step">3</span><div><h3>NORLAB-EPBV2-WEB</h3><p class="site">Norwalk Labz, 30 minutes</p></div></div>
+        <ul class="facts">
+          <li class="hot">Endpoint Backup not detected</li>
+          <li>Confirm the agent install. NORLAB-FS01 has the same fault.</li>
+        </ul>
+        <p class="why">No backup running, open since Fri 11 Sep.</p>
+        <div class="tickets"><span class="tk none">No ticket</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-risk">
+    <div class="sec-head">
+      <h2 id="h-risk">Servers at risk</h2>
+      <p class="small muted">Tier 2, ranked by signal count, then recency. Bar shows days since the latest signal.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>Server</th><th>Signal</th><th>Days since signal</th><th>Ticket</th><th>Today</th></tr></thead>
+        <tbody>
+          <tr><td class="rank">1</td><td class="dev"><b>CAIT-AZ-SQL</b><span>Azure Securities</span></td><td><span class="sig disk">Disk 1.4%</span><span class="sig bak">Backup paused</span></td><td><div class="age"><div class="bar"><i class="fresh" style="width:3%"></i></div><em>today</em></div></td><td class="small">2 open</td><td><span class="status in">Plan #1</span></td></tr>
+          <tr><td class="rank">2</td><td class="dev"><b>NOR-FIPS-SVR</b><span>Clouds Above IT</span></td><td><span class="sig disk">Disk 0.8%</span></td><td><div class="age"><div class="bar"><i class="fresh" style="width:6.8%"></i></div><em>5 d</em></div></td><td class="small num">T20260924.0133</td><td><span class="status in">Plan #2</span></td></tr>
+          <tr><td class="rank">3</td><td class="dev"><b>CAIT-N-FILE2</b><span>Clouds Above IT</span></td><td><span class="sig ntfs">NTFS 55 ×25</span></td><td><div class="age"><div class="bar"><i style="width:14.9%"></i></div><em>11 d</em></div></td><td class="small num">T20260918.0008</td><td><span class="status out">Deferred</span></td></tr>
+          <tr><td class="rank">4</td><td class="dev"><b>NORLAB-EPBV2-WEB</b><span>Norwalk Labz</span></td><td><span class="sig bak">Backup not detected</span></td><td><div class="age"><div class="bar"><i style="width:24.3%"></i></div><em>18 d</em></div></td><td class="small">none</td><td><span class="status in">Plan #3</span></td></tr>
+          <tr><td class="rank">5</td><td class="dev"><b>NORLAB-FS01</b><span>Norwalk Labz</span></td><td><span class="sig bak">Backup not detected</span></td><td><div class="age"><div class="bar"><i style="width:25.7%"></i></div><em>19 d</em></div></td><td class="small">none</td><td><span class="status out">Deferred</span></td></tr>
+          <tr><td class="rank">6</td><td class="dev"><b>SEA-B-DC1</b><span>Burlington Public Library</span></td><td><span class="sig ntfs">NTFS 55 on a DC</span></td><td><div class="age"><div class="bar"><i style="width:39.2%"></i></div><em>29 d</em></div></td><td class="small num">T20260831.0128</td><td><span class="status out">Deferred</span></td></tr>
+          <tr><td class="rank">7</td><td class="dev"><b>LABAPP1</b><span>Burlington Public Library</span></td><td><span class="sig disk">Disk 4.5%</span></td><td><div class="age"><div class="bar"><i style="width:54%"></i></div><em>40 d</em></div></td><td class="small num">T20260820.0040</td><td><span class="status out">Deferred</span></td></tr>
+          <tr><td class="rank">8</td><td class="dev"><b>NORLAB-SQL9</b><span>Norwalk Labz</span></td><td><span class="sig bak">VMX backup, no hypervisor</span></td><td><div class="age"><div class="bar"><i style="width:58.1%"></i></div><em>43 d</em></div></td><td class="small num">T20260817.0117</td><td><span class="status out">Deferred</span></td></tr>
+          <tr><td class="rank">9</td><td class="dev"><b>DC1</b><span>SELAB</span></td><td><span class="sig ad">AD replication critical</span></td><td><div class="age"><div class="bar"><i style="width:64.9%"></i></div><em>48 d</em></div></td><td class="small">none</td><td><span class="status out">Deferred</span></td></tr>
+          <tr><td class="rank">10</td><td class="dev"><b>LABWEB1</b><span>Burlington Public Library</span></td><td><span class="sig disk">Disk 2.7%</span></td><td><div class="age"><div class="bar"><i style="width:100%"></i></div><em>74 d</em></div></td><td class="small num">T20260717.0035</td><td><span class="status out">Deferred</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-defer">
+    <div class="grid2">
+      <div class="panel">
+        <h3 id="h-defer">Not in the plan</h3>
+        <ul class="defer">
+          <li><span class="r">#3</span><div><b>CAIT-N-FILE2</b>: NTFS corruption in servicing\Packages and WinSxS. Will break the next patch cycle. Session. <span class="route">Next: drmm-device-quick-look</span></div></li>
+          <li><span class="r">#5</span><div><b>NORLAB-FS01</b>: Endpoint Backup not detected, same fault as plan #3. Quick.</div></li>
+          <li><span class="r">#6</span><div><b>SEA-B-DC1</b>: NTFS corruption on a domain controller. Session.</div></li>
+          <li><span class="r">#7</span><div><b>LABAPP1</b>: C: at 4.5% free. Quick.</div></li>
+          <li><span class="r">#8</span><div><b>NORLAB-SQL9</b>: VMX backup failing. Needs scoping.</div></li>
+          <li><span class="r">#9</span><div><b>DC1</b>: AD replication critical. Needs scoping.</div></li>
+          <li><span class="r">#10</span><div><b>LABWEB1</b>: C: at 2.7% free. Quick.</div></li>
+          <li><span class="r">#11</span><div><b>Alert delivery failing, account-wide</b>: webhook HTTP 500 then 401 since Mon 12:51 or earlier. Quick.</div></li>
+          <li><span class="r">#12</span><div><b>U19TS01</b> (Vancouver Capital): reboot pending, non-compliant, last reboot Tue 14 Apr. Quick.</div></li>
+        </ul>
+        <div class="note">
+          <p>14 non-compliant servers have no pending reboot. <span class="route" style="color:var(--steel)">Next: drmm-patch-posture</span></p>
+          <p>43 bandwidth-exceeded alerts on 9 servers all auto-resolved. Most other open alerts are 6008 shutdown replays, patch codes and geofence script errors. <span style="color:var(--steel)">Next: drmm-alert-noise-review</span></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Long-term offline infrastructure</h3>
+        <p class="small muted" style="margin:-6px 0 14px">33 of 128 across 10 sites. No new drops, no site outages.</p>
+        <div class="off" role="img" aria-label="Offline infrastructure by site">
+          <div class="offrow"><span class="nm">DMZ Surplus &amp; Supply</span><div class="offbar"><i style="width:66.7%"></i></div><span class="ct">10 / 15</span></div>
+          <div class="offrow"><span class="nm">Clouds Above IT</span><div class="offbar"><i style="width:23.1%"></i></div><span class="ct">6 / 26</span></div>
+          <div class="offrow"><span class="nm">Norwalk Labz</span><div class="offbar"><i style="width:20.8%"></i></div><span class="ct">5 / 24</span></div>
+          <div class="offrow"><span class="nm">RSIT Miami Global</span><div class="offbar"><i style="width:75%"></i></div><span class="ct">3 / 4</span></div>
+          <div class="offrow"><span class="nm">Azure Securities</span><div class="offbar"><i style="width:18.2%"></i></div><span class="ct">2 / 11</span></div>
+          <div class="offrow"><span class="nm">Norwalk Labs</span><div class="offbar"><i style="width:28.6%"></i></div><span class="ct">2 / 7</span></div>
+          <div class="offrow"><span class="nm">Vancouver Capital</span><div class="offbar"><i style="width:14.3%"></i></div><span class="ct">2 / 14</span></div>
+          <div class="offrow"><span class="nm">Salku Technologies</span><div class="offbar"><i class="all" style="width:100%"></i></div><span class="ct">1 / 1</span></div>
+          <div class="offrow"><span class="nm">JLG Lab</span><div class="offbar"><i class="all" style="width:100%"></i></div><span class="ct">1 / 1</span></div>
+          <div class="offrow"><span class="nm">TAM BLR</span><div class="offbar"><i class="all" style="width:100%"></i></div><span class="ct">1 / 1</span></div>
+        </div>
+        <div class="legend"><span>Share of site infrastructure offline</span><span class="all">Dormant site, all infrastructure dark &gt;7 days</span></div>
+        <div class="note">
+          <p>19 open critical offline alerts sit on this gear. 8 were raised Sep 9–10 on 6 devices dead for 12–28 months: an offline policy firing on dead gear. These do not count toward the verdict.</p>
+          <p>Dark sites with no infrastructure: Adept Manufacturing, Bala Demo, PatchTest, On demand, (DO NOT DEMO) Firen Industries.</p>
+          <p style="color:var(--steel)">Next: drmm-stale-and-ghost-devices</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-over">
+    <div class="sec-head">
+      <h2 id="h-over">Overnight repeat offenders</h2>
+      <p class="small muted">Window Mon 28 Sep 18:00 to Tue 29 Sep 09:33. Patch failures: 0. Backup management failures: 0.</p>
+    </div>
+    <div class="flap">
+      <div class="flapcard">
+        <div class="big num">2<small>pauses overnight</small></div>
+        <h3>CAIT-AZ-SQL backups paused</h3>
+        <p class="small muted">14 since at least Sat 26 Sep, across 3 nights. No ticket.</p>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
+      <div class="flapcard">
+        <div class="big num">20<small>flaps overnight</small></div>
+        <h3>ubuntu1.local agent offline and back</h3>
+        <p class="small muted">Norwalk Labz. 50 since at least Sun 27 Sep 22:28, across 2 nights. No ticket. Re-enrolled Sep 22 with the same IP as its dead DMZ record. <span style="color:var(--steel)">Next: drmm-device-quick-look</span></p>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-dq">
+    <h2 id="h-dq">Data quality and coverage</h2>
+    <details>
+      <summary>Data-quality flags (9)</summary>
+      <ul class="dq">
+        <li><b>Monitoring gaps:</b> 17 offline infrastructure devices have no open offline alert in the pages read. None dropped within 7 days.</li>
+        <li><b>Networking sync stamp:</b> AP1-Bur-DMZ, SW2-Burlington-DMZ, NORLAB-Switch and 999 share an identical lastSeen (Tue 03:00) across 3 sites. Offline alerts date AP1-Bur-DMZ to Sun 27 Sep 22:09 and 999 to 17 Jul; the two switches' drop time is unknown.</li>
+        <li><b>Devices not in inventory:</b> EXCH1 and ERP1 (SELAB, offline) carry critical alerts, as does MIA21 on RS Industries, a site with 0 devices.</li>
+        <li><b>Alerts set to create tickets that didn't:</b> 12. RiccioPlex ×10 (6008 events, Sep 23–28), EXCH1, ERP1.</li>
+        <li><b>Site mismatch:</b> NOR-FIPS-SVR's disk alerts name "RapidFire Media", which is not in the site list. Inventory places it at Clouds Above IT.</li>
+        <li><b>Miscategorised:</b> DMZ-FIREWALL is categorised as Printer, so it is excluded from infrastructure.</li>
+        <li><b>Duplicate enrolments:</b> 2 ESXi pairs at DMZ Surplus &amp; Supply share IPs .121 and .122. ubuntu1.local duplicates its dead DMZ record.</li>
+        <li><b>Empty sites:</b> RS Industries, Site 1.</li>
+        <li><b>Activity log:</b> 1 entry (a user login). No auto-closed tickets seen in the window.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Coverage (16 API calls)</summary>
+      <div class="cov">
+        <div><b class="num">22 / 22</b>sites, fully paged</div>
+        <div><b class="num">180 / 180</b>devices, fully paged; 70 offline</div>
+        <div class="partial"><b>Partial</b>open alerts: stopped at 200 (4-page budget); oldest seen Wed 17 Jun</div>
+        <div><b class="num">69</b>resolved alerts, window fully covered</div>
+      </div>
+      <p class="small muted" style="padding:0 18px 16px">Repeat counts were pulled only for the 2 servers with in-window failures; other tier-2 items are standing open alerts. Default parameters.</p>
+    </details>
+  </section>
+
+  <footer>Morning Pulse v0.2.15 (alpha) · Clouds Above IT · times in America/New_York · 16 read-only calls</footer>
+</div>
+</body>
+</html>

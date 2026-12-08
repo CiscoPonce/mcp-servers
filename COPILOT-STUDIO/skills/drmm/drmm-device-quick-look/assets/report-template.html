@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Device Quick Look: NWL-APP01, Thu 1 Oct 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#18222D; --ink-2:#4E5D6C; --ink-3:#7F8C99;
+  --rule:#D5DCE3; --red:#BF2F38; --red-soft:#F7E3E4; --amber:#B9771A; --amber-soft:#F6EBD8;
+  --steel:#3D6A8E; --steel-soft:#E1EAF2; --ok:#2E7766; --track:#E3E8ED;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A22; --surface:#1A242E; --ink:#E6ECF1; --ink-2:#A6B3BF; --ink-3:#74838F;
+    --rule:#2B3743; --red:#E8636A; --red-soft:#3A2226; --amber:#E2A54C; --amber-soft:#382C1A;
+    --steel:#7FA9CB; --steel-soft:#1F3040; --ok:#5FB8A2; --track:#26313C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A22; --surface:#1A242E; --ink:#E6ECF1; --ink-2:#A6B3BF; --ink-3:#74838F;
+  --rule:#2B3743; --red:#E8636A; --red-soft:#3A2226; --amber:#E2A54C; --amber-soft:#382C1A;
+  --steel:#7FA9CB; --steel-soft:#1F3040; --ok:#5FB8A2; --track:#26313C;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.15}
+h2{font-size:1.35rem;font-variation-settings:"wdth" 80;letter-spacing:-.005em}
+p{margin:0}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem}
+.num{font-variant-numeric:tabular-nums}
+
+/* Verdict */
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:stretch;
+  background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+.verdict .flag{background:var(--red);color:#fff;padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between;min-width:190px}
+.verdict .flag .word{font-size:4.2rem;font-weight:800;font-variation-settings:"wdth" 62;line-height:.9;letter-spacing:.01em}
+.verdict.amber .flag{background:var(--amber)}
+.verdict.green .flag{background:var(--ok)}
+.verdict .flag .sub{font-size:.85rem;opacity:.9}
+.verdict .body{padding:22px 26px 22px 0;display:flex;flex-direction:column;gap:14px}
+.verdict .acct{font-size:.95rem;color:var(--ink-2)}
+.verdict .headline{font-size:1.45rem;font-weight:650;font-variation-settings:"wdth" 88;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:auto;padding-top:6px;border-top:1px solid var(--rule)}
+.stat{padding-top:10px}
+.stat b{display:block;font-size:1.5rem;font-variation-settings:"wdth" 75;font-weight:700}
+.stat span{font-size:.8rem;color:var(--ink-2)}
+.stat.good b{color:var(--ok)}
+
+/* Delivery warning */
+.warn{margin-top:16px;display:flex;gap:14px;align-items:flex-start;background:var(--amber-soft);
+  border-left:4px solid var(--amber);border-radius:6px 10px 10px 6px;padding:14px 18px}
+.warn .ico{font-size:1.2rem;line-height:1.3}
+.warn b{font-weight:650}
+
+section{margin-top:40px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+
+/* Timeline */
+.timeline{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 22px 22px}
+.axis{position:relative;height:18px;margin:0 0 6px;font-size:.75rem;color:var(--ink-3)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.track{display:flex;gap:4px;height:58px}
+.blk{border-radius:8px;padding:8px 12px;color:#fff;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden}
+.blk b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variation-settings:"wdth" 82}
+.blk span{font-size:.75rem;opacity:.9;white-space:nowrap}
+.blk.b1{flex:4;background:var(--red)}
+.blk.b2{flex:1;background:#8E3A5A}
+.blk.b3{flex:1;background:var(--steel)}
+.cap{margin-top:10px;font-size:.85rem;color:var(--ink-2)}
+
+.plan{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.card.p1{border-top:4px solid var(--red)}
+.card.p2{border-top:4px solid #8E3A5A}
+.card.p3{border-top:4px solid var(--steel)}
+.card .top{display:flex;gap:12px;align-items:baseline}
+.card .step{font-size:2rem;font-weight:800;font-variation-settings:"wdth" 62;color:var(--ink-3);line-height:1}
+.card h3{font-size:1.1rem;font-variation-settings:"wdth" 85}
+.card .site{font-size:.85rem;color:var(--ink-2)}
+.card .why{font-size:.875rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:10px}
+.facts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.facts li{padding-left:14px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
+.facts li.hot::before{background:var(--red)}
+.tickets{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tk{font-size:.78rem;padding:3px 8px;border-radius:5px;background:var(--steel-soft);color:var(--steel);font-variant-numeric:tabular-nums}
+.tk.none{background:var(--red-soft);color:var(--red)}
+
+/* Risk table */
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font-weight:600;font-size:.8rem;color:var(--ink-2);text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule)}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:middle;font-size:.92rem}
+tr:last-child td{border-bottom:0}
+td.rank{font-weight:700;color:var(--ink-3);width:36px;font-variant-numeric:tabular-nums}
+td.dev b{font-weight:650;display:block}
+td.dev span{font-size:.8rem;color:var(--ink-2)}
+.sig{display:inline-block;font-size:.76rem;padding:2px 8px;border-radius:20px;margin:2px 4px 2px 0;font-weight:550}
+.sig.disk{background:var(--red-soft);color:var(--red)}
+.sig.bak{background:var(--amber-soft);color:var(--amber)}
+.sig.ntfs{background:var(--steel-soft);color:var(--steel)}
+.sig.ad{background:var(--steel-soft);color:var(--steel)}
+.age{display:flex;align-items:center;gap:10px;min-width:180px}
+.age .bar{flex:1;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.age .bar i{display:block;height:100%;background:var(--ink-3);border-radius:4px}
+.age .bar i.fresh{background:var(--red)}
+.age em{font-style:normal;font-size:.82rem;color:var(--ink-2);width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.status{font-size:.8rem;font-weight:600;white-space:nowrap}
+.status.in{color:var(--ok)}
+.status.out{color:var(--ink-3);font-weight:500}
+
+/* Two col */
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+.panel h3{font-size:1.05rem;margin-bottom:12px;font-variation-settings:"wdth" 85}
+
+.off{display:flex;flex-direction:column;gap:9px}
+.offrow{display:grid;grid-template-columns:150px 1fr 54px;gap:12px;align-items:center;font-size:.88rem}
+.offrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offbar{height:14px;background:var(--track);border-radius:3px;overflow:hidden;display:flex}
+.offbar i{display:block;height:100%;background:var(--ink-2)}
+.offbar i.all{background:var(--red)}
+.offrow .ct{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.legend{margin-top:14px;font-size:.82rem;color:var(--ink-2);display:flex;gap:16px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--ink-2)}
+.legend span.all::before{background:var(--red)}
+.note{margin-top:14px;font-size:.88rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+
+.defer{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.defer li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:.9rem}
+.defer li:last-child{border-bottom:0}
+.defer .r{color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums}
+.defer b{font-weight:650}
+.defer .route{font-size:.8rem;color:var(--steel)}
+
+.flap{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.flapcard{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.flapcard .big{font-size:2.4rem;font-weight:800;font-variation-settings:"wdth" 62;line-height:1}
+.flapcard .big small{font-size:1rem;font-weight:500;color:var(--ink-2);font-variation-settings:"wdth" 100;margin-left:6px}
+.flapcard h3{font-size:1rem;margin:10px 0 4px}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--track)}
+.dots i.on{background:var(--amber)}
+
+details{background:var(--surface);border:1px solid var(--rule);border-radius:12px;margin-top:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.2rem;color:var(--ink-3);font-weight:400}
+details[open] summary::after{content:"\2212"}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--steel);outline-offset:2px;border-radius:6px}
+.dq{list-style:none;margin:0;padding:0 18px 16px;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.dq li b{font-weight:650}
+.cov{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px 18px}
+.cov div{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:.85rem}
+.cov b{display:block;font-size:1.05rem}
+.cov .partial b{color:var(--amber)}
+
+footer{margin-top:36px;font-size:.8rem;color:var(--ink-3)}
+
+@media (max-width:860px){
+  .plan,.grid2{grid-template-columns:1fr}
+  .cov{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .verdict{grid-template-columns:1fr;gap:0}
+  .verdict .flag{flex-direction:row;align-items:flex-end;gap:16px;min-width:0}
+  .verdict .flag .word{font-size:3.2rem}
+  .verdict .body{padding:18px 20px}
+  .verdict .headline{font-size:1.2rem}
+  .blk span{display:none}
+  .offrow{grid-template-columns:110px 1fr 46px}
+  .flap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .blk{animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+  .blk.b2{animation-delay:.12s}.blk.b3{animation-delay:.22s}
+  @keyframes grow{from{opacity:0;transform:scaleX(.6);transform-origin:left}to{opacity:1;transform:none}}
+}
+
+.verdict.blue .flag{background:var(--steel)}
+.verdict.grey .flag{background:var(--ink-3)}
+.kv td:first-child{font-weight:600;width:190px;color:var(--ink-2)}
+.tablewrap table.narrow{min-width:520px}
+.lead{font-weight:650;margin:14px 0 6px}
+.lead:first-child{margin-top:0}
+.blist{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.92rem}
+.route{color:var(--steel);font-size:.85rem}
+.mark{color:var(--red);font-weight:700}
+.plan.c1{grid-template-columns:1fr}.plan.c2{grid-template-columns:1.4fr 1fr}
+@media (max-width:860px){.plan.c1,.plan.c2{grid-template-columns:1fr}}
+@media (max-width:620px){.tablewrap table{min-width:560px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="verdict red">
+    <div class="flag"><div class="word">Red</div><div class="sub">Run Thu 1 Oct 2026<br>Data through 17:45 CEST</div></div>
+    <div class="body">
+      <p class="acct">Device Quick Look · NWL-APP01 · Northwind Legal</p>
+      <h1 class="headline">C: is at 5.1 % free and the disk monitor has fired on three different days with no ticket. The server also dropped offline twice today.</h1>
+      <div class="stats"><div class="stat"><b class="num">5.1 %</b><span>free on C:</span></div><div class="stat"><b class="num">14</b><span>open alerts</span></div><div class="stat"><b class="num">2</b><span>offline drops today</span></div><div class="stat"><b class="num">1</b><span>reboot pending</span></div><div class="stat"><b class="num">0</b><span>tickets</span></div></div>
+    </div>
+  </header>
+  <div class="warn" role="note"><div class="ico" aria-hidden="true">⚠️</div><p><b>Activity log unavailable.</b> The device activity-log call returned HTTP 500 twice, so jobs, patch runs and remote sessions are not shown.</p></div>
+  <section aria-labelledby="h-first">
+    <div class="sec-head"><h2 id="h-first">Look at first</h2><p class="small muted">One item first, then up to three more.</p></div>
+    <div class="plan">
+      <article class="card p1">
+        <div class="top"><span class="step">1</span><div><h3>Free up disk on C:</h3><p class="site">Look at first · session</p></div></div>
+        <ul class="facts"><li class="hot">2.6 GB free of 50.0 GB (5.1 %)</li><li class="hot">Disk alerts open since 11 Sep (High), 26 and 28 Sep</li><li>Start with WinSxS and the Windows Update cache — TiWorker ran overnight</li></ul>
+        <p class="why">Under 10 % with disk alerts on three different days: a persistent, unfixed problem.</p>
+        <div class="tickets"><span class="tk none">No ticket</span></div>
+      </article>
+      <article class="card p2">
+        <div class="top"><span class="step">2</span><div><h3>Reboot to finish patching</h3><p class="site">Then · quick</p></div></div>
+        <ul class="facts"><li class="hot">Reboot required</li><li>KB5126149 installed, waiting on it</li></ul>
+        <p class="why">Do it after the disk is cleared.</p>
+        <div class="tickets"><span class="tk none">No ticket</span></div>
+      </article>
+      <article class="card p3">
+        <div class="top"><span class="step">3</span><div><h3>Find out why it dropped offline</h3><p class="site">Then · needs scoping</p></div></div>
+        <ul class="facts"><li class="hot">12:08–12:14 and 13:50–13:56 today</li><li>5 alerts per drop, cleared itself</li></ul>
+        <p class="why">Cause not visible here. → drmm-device-timeline</p>
+        <div class="tickets"><span class="tk none">No ticket</span></div>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="h-health">
+    <div class="sec-head"><h2 id="h-health">Device health</h2></div>
+    <div class="tablewrap"><table class="kv narrow"><thead><tr><th>Area</th><th>Status</th></tr></thead><tbody><tr><td>Status</td><td>Online · reboot pending</td></tr><tr><td>System</td><td>Windows Server 2022 Datacenter · Amazon EC2 t3.medium · Xeon Platinum 8259CL, 1 core · 3.9 GB RAM</td></tr><tr><td>Disks</td><td><span class="sig disk">C: 5.1 %</span> 2.6 of 50.0 GB free</td></tr><tr><td>Patching</td><td>Reboot required · 7 installed · 0 pending · 1 not approved</td></tr><tr><td>Security &amp; backup</td><td>Windows Defender Antivirus running and up to date · no EDR/MDR, backup or other remote-access agent</td></tr><tr><td>Network</td><td>Amazon ENA · 10.0.0.15 · 0A:00:00:00:00:01</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="h-alerts">
+    <div class="sec-head"><h2 id="h-alerts">Alerts</h2><p class="small muted">Open alerts complete; history 30 Sep 23:43 – 1 Oct 15:53.</p></div>
+    <div class="grid2">
+      <div class="panel"><h3>Open alerts (14)</h3>
+<ul class="defer"><li><span class="r">3</span><div><b>Disk usage on C:</b> — 11 Sep (High), 26 Sep, 28 Sep</div></li><li><span class="r">8</span><div><b>CPU</b> — 30 Sep 20:01 – 1 Oct 02:03, RMM agent on top</div></li><li><span class="r">1</span><div><b>Service "NetLogon started"</b> (High), 26 Sep</div></li><li><span class="r">1</span><div><b>Performance monitor</b>, 26 Sep</div></li><li><span class="r">1</span><div><b>Component alert</b>, since 22 Aug — output not exposed</div></li></ul>
+      </div>
+      <div class="panel"><h3>History read (16 h)</h3>
+<ul class="defer"><li><span class="r">136</span><div><b>CPU monitor</b> — all cleared themselves; RMM agent on top. <span class="route">Next: drmm-alert-noise-review</span></div></li><li><span class="r">10</span><div><b>Offline</b> — 2 drops today, 5 alerts each</div></li><li><span class="r">2</span><div><b>Performance monitor</b> — 15:47 and 15:49, cleared</div></li></ul>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="h-dq">
+    <div class="sec-head"><h2 id="h-dq">Data quality and coverage</h2></div>
+    <details><summary>Data-quality flags (3)</summary><ul class="dq"><li><b>Site mismatch:</b> 5 open alerts carry the old site "Bluebird Dental".</li><li><b>Duplicates:</b> each offline drop raised 5 alerts.</li><li><b>Short history:</b> 3 pages covered 16 hours, not 7 days.</li></ul></details>
+    <details><summary>Coverage (11 API calls)</summary><div class="cov"><div class=""><b>Complete</b>device record, audit, patches (5), software (11)</div><div class=""><b>14</b>open alerts, complete</div><div class="partial"><b>Partial</b>history: 3 pages, 16 hours</div><div class="partial"><b>Unavailable</b>activity log (HTTP 500 twice)</div></div><p class="small muted" style="padding:0 18px 16px">The connector does not return UDFs, audit date, last reboot or third-party application compliance.</p></details>
+  </section>
+  <footer>Device Quick Look v0.2.14 (alpha) · NWL-APP01 · times in Europe/Stockholm · 11 read-only calls</footer>
+</div>
+</body>
+</html>

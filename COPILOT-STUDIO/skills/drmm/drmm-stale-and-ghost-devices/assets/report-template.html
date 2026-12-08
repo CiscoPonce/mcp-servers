@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stale &amp; Ghost Devices: account, Thu 1 Oct 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#18222D; --ink-2:#4E5D6C; --ink-3:#7F8C99;
+  --rule:#D5DCE3; --red:#BF2F38; --red-soft:#F7E3E4; --amber:#B9771A; --amber-soft:#F6EBD8;
+  --steel:#3D6A8E; --steel-soft:#E1EAF2; --ok:#2E7766; --track:#E3E8ED;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A22; --surface:#1A242E; --ink:#E6ECF1; --ink-2:#A6B3BF; --ink-3:#74838F;
+    --rule:#2B3743; --red:#E8636A; --red-soft:#3A2226; --amber:#E2A54C; --amber-soft:#382C1A;
+    --steel:#7FA9CB; --steel-soft:#1F3040; --ok:#5FB8A2; --track:#26313C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A22; --surface:#1A242E; --ink:#E6ECF1; --ink-2:#A6B3BF; --ink-3:#74838F;
+  --rule:#2B3743; --red:#E8636A; --red-soft:#3A2226; --amber:#E2A54C; --amber-soft:#382C1A;
+  --steel:#7FA9CB; --steel-soft:#1F3040; --ok:#5FB8A2; --track:#26313C;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.15}
+h2{font-size:1.35rem;font-variation-settings:"wdth" 80;letter-spacing:-.005em}
+p{margin:0}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem}
+.num{font-variant-numeric:tabular-nums}
+
+/* Verdict */
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:stretch;
+  background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+.verdict .flag{background:var(--red);color:#fff;padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between;min-width:190px}
+.verdict .flag .word{font-size:4.2rem;font-weight:800;font-variation-settings:"wdth" 62;line-height:.9;letter-spacing:.01em}
+.verdict.amber .flag{background:var(--amber)}
+.verdict.green .flag{background:var(--ok)}
+.verdict .flag .sub{font-size:.85rem;opacity:.9}
+.verdict .body{padding:22px 26px 22px 0;display:flex;flex-direction:column;gap:14px}
+.verdict .acct{font-size:.95rem;color:var(--ink-2)}
+.verdict .headline{font-size:1.45rem;font-weight:650;font-variation-settings:"wdth" 88;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:auto;padding-top:6px;border-top:1px solid var(--rule)}
+.stat{padding-top:10px}
+.stat b{display:block;font-size:1.5rem;font-variation-settings:"wdth" 75;font-weight:700}
+.stat span{font-size:.8rem;color:var(--ink-2)}
+.stat.good b{color:var(--ok)}
+
+/* Delivery warning */
+.warn{margin-top:16px;display:flex;gap:14px;align-items:flex-start;background:var(--amber-soft);
+  border-left:4px solid var(--amber);border-radius:6px 10px 10px 6px;padding:14px 18px}
+.warn .ico{font-size:1.2rem;line-height:1.3}
+.warn b{font-weight:650}
+
+section{margin-top:40px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+
+/* Timeline */
+.timeline{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 22px 22px}
+.axis{position:relative;height:18px;margin:0 0 6px;font-size:.75rem;color:var(--ink-3)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.track{display:flex;gap:4px;height:58px}
+.blk{border-radius:8px;padding:8px 12px;color:#fff;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden}
+.blk b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variation-settings:"wdth" 82}
+.blk span{font-size:.75rem;opacity:.9;white-space:nowrap}
+.blk.b1{flex:4;background:var(--red)}
+.blk.b2{flex:1;background:#8E3A5A}
+.blk.b3{flex:1;background:var(--steel)}
+.cap{margin-top:10px;font-size:.85rem;color:var(--ink-2)}
+
+.plan{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.card.p1{border-top:4px solid var(--red)}
+.card.p2{border-top:4px solid #8E3A5A}
+.card.p3{border-top:4px solid var(--steel)}
+.card .top{display:flex;gap:12px;align-items:baseline}
+.card .step{font-size:2rem;font-weight:800;font-variation-settings:"wdth" 62;color:var(--ink-3);line-height:1}
+.card h3{font-size:1.1rem;font-variation-settings:"wdth" 85}
+.card .site{font-size:.85rem;color:var(--ink-2)}
+.card .why{font-size:.875rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:10px}
+.facts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.facts li{padding-left:14px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
+.facts li.hot::before{background:var(--red)}
+.tickets{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tk{font-size:.78rem;padding:3px 8px;border-radius:5px;background:var(--steel-soft);color:var(--steel);font-variant-numeric:tabular-nums}
+.tk.none{background:var(--red-soft);color:var(--red)}
+
+/* Risk table */
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font-weight:600;font-size:.8rem;color:var(--ink-2);text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule)}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:middle;font-size:.92rem}
+tr:last-child td{border-bottom:0}
+td.rank{font-weight:700;color:var(--ink-3);width:36px;font-variant-numeric:tabular-nums}
+td.dev b{font-weight:650;display:block}
+td.dev span{font-size:.8rem;color:var(--ink-2)}
+.sig{display:inline-block;font-size:.76rem;padding:2px 8px;border-radius:20px;margin:2px 4px 2px 0;font-weight:550}
+.sig.disk{background:var(--red-soft);color:var(--red)}
+.sig.bak{background:var(--amber-soft);color:var(--amber)}
+.sig.ntfs{background:var(--steel-soft);color:var(--steel)}
+.sig.ad{background:var(--steel-soft);color:var(--steel)}
+.age{display:flex;align-items:center;gap:10px;min-width:180px}
+.age .bar{flex:1;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.age .bar i{display:block;height:100%;background:var(--ink-3);border-radius:4px}
+.age .bar i.fresh{background:var(--red)}
+.age em{font-style:normal;font-size:.82rem;color:var(--ink-2);width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.status{font-size:.8rem;font-weight:600;white-space:nowrap}
+.status.in{color:var(--ok)}
+.status.out{color:var(--ink-3);font-weight:500}
+
+/* Two col */
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+.panel h3{font-size:1.05rem;margin-bottom:12px;font-variation-settings:"wdth" 85}
+
+.off{display:flex;flex-direction:column;gap:9px}
+.offrow{display:grid;grid-template-columns:150px 1fr 54px;gap:12px;align-items:center;font-size:.88rem}
+.offrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offbar{height:14px;background:var(--track);border-radius:3px;overflow:hidden;display:flex}
+.offbar i{display:block;height:100%;background:var(--ink-2)}
+.offbar i.all{background:var(--red)}
+.offrow .ct{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.legend{margin-top:14px;font-size:.82rem;color:var(--ink-2);display:flex;gap:16px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--ink-2)}
+.legend span.all::before{background:var(--red)}
+.note{margin-top:14px;font-size:.88rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+
+.defer{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.defer li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:.9rem}
+.defer li:last-child{border-bottom:0}
+.defer .r{color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums}
+.defer b{font-weight:650}
+.defer .route{font-size:.8rem;color:var(--steel)}
+
+.flap{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.flapcard{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.flapcard .big{font-size:2.4rem;font-weight:800;font-variation-settings:"wdth" 62;line-height:1}
+.flapcard .big small{font-size:1rem;font-weight:500;color:var(--ink-2);font-variation-settings:"wdth" 100;margin-left:6px}
+.flapcard h3{font-size:1rem;margin:10px 0 4px}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--track)}
+.dots i.on{background:var(--amber)}
+
+details{background:var(--surface);border:1px solid var(--rule);border-radius:12px;margin-top:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.2rem;color:var(--ink-3);font-weight:400}
+details[open] summary::after{content:"\2212"}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--steel);outline-offset:2px;border-radius:6px}
+.dq{list-style:none;margin:0;padding:0 18px 16px;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.dq li b{font-weight:650}
+.cov{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px 18px}
+.cov div{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:.85rem}
+.cov b{display:block;font-size:1.05rem}
+.cov .partial b{color:var(--amber)}
+
+footer{margin-top:36px;font-size:.8rem;color:var(--ink-3)}
+
+@media (max-width:860px){
+  .plan,.grid2{grid-template-columns:1fr}
+  .cov{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .verdict{grid-template-columns:1fr;gap:0}
+  .verdict .flag{flex-direction:row;align-items:flex-end;gap:16px;min-width:0}
+  .verdict .flag .word{font-size:3.2rem}
+  .verdict .body{padding:18px 20px}
+  .verdict .headline{font-size:1.2rem}
+  .blk span{display:none}
+  .offrow{grid-template-columns:110px 1fr 46px}
+  .flap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .blk{animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+  .blk.b2{animation-delay:.12s}.blk.b3{animation-delay:.22s}
+  @keyframes grow{from{opacity:0;transform:scaleX(.6);transform-origin:left}to{opacity:1;transform:none}}
+}
+
+.verdict.blue .flag{background:var(--steel)}
+.verdict.grey .flag{background:var(--ink-3)}
+.kv td:first-child{font-weight:600;width:190px;color:var(--ink-2)}
+.tablewrap table.narrow{min-width:520px}
+.lead{font-weight:650;margin:14px 0 6px}
+.lead:first-child{margin-top:0}
+.blist{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.92rem}
+.route{color:var(--steel);font-size:.85rem}
+.mark{color:var(--red);font-weight:700}
+.plan.c1{grid-template-columns:1fr}.plan.c2{grid-template-columns:1.4fr 1fr}
+@media (max-width:860px){.plan.c1,.plan.c2{grid-template-columns:1fr}}
+@media (max-width:620px){.tablewrap table{min-width:560px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="verdict red">
+    <div class="flag"><div class="word">Red</div><div class="sub">Run Thu 1 Oct 2026<br>Stale after 30 days</div></div>
+    <div class="body">
+      <p class="acct">Stale &amp;amp; Ghost Devices for the account</p>
+      <h1 class="headline">1,532 records are stale — 99 % of the account. 105 sites hold nothing but dead records, and 1,316 agent seats are at stake.</h1>
+      <div class="stats"><div class="stat"><b class="num">1,554</b><span>devices</span></div><div class="stat"><b class="num">1,532</b><span>stale</span></div><div class="stat"><b class="num">105</b><span>dead sites</span></div><div class="stat"><b class="num">1,316</b><span>seats at stake</span></div><div class="stat"><b class="num">1</b><span>ghost</span></div></div>
+    </div>
+  </header>
+  <section aria-labelledby="h-do">
+    <div class="sec-head"><h2 id="h-do">What to do</h2><p class="small muted">Remove what is proven dead; confirm the rest first.</p></div>
+    <div class="plan">
+      <article class="card p1">
+        <div class="top"><span class="step">1</span><div><h3>Remove the bulk clones</h3><p class="site">1,121 records · Bluebird Dental, Old Mill Brewing</p></div></div>
+        <ul class="facts"><li class="hot">11 hostnames enrolled 27–128 times</li><li class="hot">All last seen 8 Jan 2017</li><li>SKYNET ×128 · THECOOLERCOMPUTER ×116 · BEEP ×115</li></ul>
+        <p class="why">Load-test or imaging debris.</p>
+        <div class="tickets"><span class="tk">Full list as CSV</span></div>
+      </article>
+      <article class="card p2">
+        <div class="top"><span class="step">2</span><div><h3>Remove the renamed PC</h3><p class="site">1 record · Pinecrest Clinic (old site)</p></div></div>
+        <ul class="facts"><li class="hot">DESKTOP-4KD82LP ⇄ PCC-WS01</li><li>Same MAC 00:0C:29:11:22:33</li></ul>
+        <p class="why">The machine lives on under its new name.</p>
+        <div class="tickets"></div>
+      </article>
+      <article class="card p3">
+        <div class="top"><span class="step">3</span><div><h3>Confirm, then remove</h3><p class="site">378 records</p></div></div>
+        <ul class="facts"><li>194 workstations over 90 days</li><li>93 appliances at Continuity Lab, 42–50 days</li><li class="hot">82 records over 180 days</li></ul>
+        <p class="why">Hardware twins and signs of life not checked in this run.</p>
+        <div class="tickets"></div>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="h-dead">
+    <div class="sec-head"><h2 id="h-dead">Dead sites</h2><p class="small muted">105 sites with only dead records.</p></div>
+    <div class="grid2">
+      <div class="panel"><h3>Largest dead sites</h3>
+<div class="off"><div class="offrow"><span class="nm">Bluebird Dental</span><div class="offbar"><i class="all" style="width:100.0%"></i></div><span class="ct">548</span></div><div class="offrow"><span class="nm">Old Mill Brewing</span><div class="offbar"><i class="all" style="width:99.5%"></i></div><span class="ct">545</span></div><div class="offrow"><span class="nm">Archive Lab</span><div class="offbar"><i class="all" style="width:3.8%"></i></div><span class="ct">21</span></div><div class="offrow"><span class="nm">Riverside Office</span><div class="offbar"><i class="all" style="width:2.6%"></i></div><span class="ct">14</span></div><div class="offrow"><span class="nm">Lakeside Office</span><div class="offbar"><i class="all" style="width:2.4%"></i></div><span class="ct">13</span></div></div><div class="legend"><span class="all">All records stale</span></div><div class="note"><p>102 more dead sites hold 274 records.</p></div>
+      </div>
+      <div class="panel"><h3>Ghosts and seats</h3>
+<ul class="defer"><li><span class="r">1</span><div><b>DESKTOP-4KD82LP ⇄ PCC-WS01</b>: same MAC, renamed and moved. Both offline today.</div></li><li><span class="r">—</span><div><b>No offline record has an online twin</b> by hostname.</div></li><li><span class="r">$</span><div><b>1,316 agent seats</b> at stake; no seat price given.</div></li><li><span class="r">!</span><div><b>Early warning:</b> 6 devices offline over a week but not yet stale.</div></li></ul>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="h-dq">
+    <div class="sec-head"><h2 id="h-dq">Data quality and coverage</h2></div>
+    <details><summary>Data-quality flags (3)</summary><ul class="dq"><li><b>Phantom online record:</b> PCC-OLD01 — 73-character device_uid, no OS.</li><li><b>Filter count:</b> "Last Seen &gt; 30 days" 1,530 vs 1,532 by lastSeen.</li><li><b>Two records:</b> DESKTOP-4KD82LP at Pinecrest Clinic (old site) and Pinecrest Clinic.</li></ul></details>
+    <details><summary>Coverage (7 API calls)</summary><div class="cov"><div class=""><b>1,554</b>All Devices (inventory of 30 Sep, totals re-read today)</div><div class=""><b>12</b>online set, read today</div><div class="partial"><b>1</b>MAC lookup; audit budget 0</div><div class="partial"><b>0</b>signs-of-life checks; alert budget 0</div></div><p class="small muted" style="padding:0 18px 16px">The 1,554-device inventory is the full read of 30 Sep (offline records unchanged: filter totals match today); everything else was read today.</p></details>
+  </section>
+  <footer>Stale &amp; Ghost Devices v0.1.13 (alpha) · account · times in Europe/Stockholm · 7 read-only calls</footer>
+</div>
+</body>
+</html>

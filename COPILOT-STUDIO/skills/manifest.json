@@ -1,0 +1,415 @@
+{
+  "schema": "kaseya-copilot-studio-skills/v1",
+  "generated": "2026-12-08",
+  "source": {
+    "repository": "https://github.com/kaseya/mcp-servers",
+    "packages": [
+      "AUTOTASK/autotask-plugin-0.1.0.zip",
+      "ITGLUE/itglue-plugin-0.2.0.zip",
+      "RMM/Datto-RMM-plugin-0.1.0.zip"
+    ]
+  },
+  "limits": {
+    "max_skills_per_agent": 8,
+    "max_instructions_chars": 20000,
+    "max_file_bytes": 26214400,
+    "max_package_bytes": 52428800,
+    "max_package_files": 350,
+    "max_package_depth": 3,
+    "note": "Microsoft 365 declarative-agent limits, used as a conservative ceiling. Confirm the limit that applies to your Copilot Studio harness before upload."
+  },
+  "agents": {
+    "kaseya-autotask": {
+      "display_name": "Kaseya Autotask",
+      "readiness": "ready",
+      "skills": [
+        "autotask-briefing",
+        "autotask-guarded-changes"
+      ]
+    },
+    "kaseya-itglue": {
+      "display_name": "Kaseya IT Glue",
+      "readiness": "ready",
+      "skills": [
+        "itglue-organization-overview",
+        "itglue-hygiene-check",
+        "itglue-environment-review",
+        "itglue-ticket-documentation-finder",
+        "itglue-update-docs-from-ticket",
+        "itglue-create-docs-from-ticket"
+      ]
+    },
+    "kaseya-drmm-core": {
+      "display_name": "Kaseya Datto RMM (core)",
+      "readiness": "ready",
+      "skills": [
+        "drmm-patch-posture",
+        "drmm-os-lifecycle",
+        "drmm-device-timeline",
+        "drmm-alert-noise-review"
+      ]
+    },
+    "kaseya-drmm-triage": {
+      "display_name": "Kaseya Datto RMM (triage, trim required)",
+      "readiness": "requires-trim",
+      "skills": [
+        "drmm-morning-pulse",
+        "drmm-device-quick-look"
+      ]
+    },
+    "kaseya-drmm-hygiene": {
+      "display_name": "Kaseya Datto RMM (hygiene, trim required)",
+      "readiness": "requires-trim",
+      "skills": [
+        "drmm-security-coverage-gaps",
+        "drmm-software-finder",
+        "drmm-stale-and-ghost-devices"
+      ]
+    }
+  },
+  "skills": {
+    "autotask-briefing": {
+      "product": "autotask",
+      "path": "autotask/autotask-briefing",
+      "sha256": "3d75a7948ea4e6c161b319b43adb28d10c80a9189cb8c79358b0f54400a90b6d",
+      "front_matter_keys": [
+        "description",
+        "name"
+      ],
+      "description_chars": 837,
+      "instructions_chars": 11866,
+      "oversize": false,
+      "references": [
+        "company-briefing.md",
+        "contact-briefing.md",
+        "device-briefing.md",
+        "ticket-briefing.md"
+      ],
+      "assets": []
+    },
+    "autotask-guarded-changes": {
+      "product": "autotask",
+      "path": "autotask/autotask-guarded-changes",
+      "sha256": "8a91081a461ef4b50a306f77af1eff8c22d5a9e7aa52ffa2f978c0c4c1d830f8",
+      "front_matter_keys": [
+        "description",
+        "name"
+      ],
+      "description_chars": 916,
+      "instructions_chars": 5671,
+      "oversize": false,
+      "references": [
+        "checklists.md",
+        "ticket-relationships.md",
+        "time-entries.md"
+      ],
+      "assets": []
+    },
+    "itglue-create-docs-from-ticket": {
+      "product": "itglue",
+      "path": "itglue/itglue-create-docs-from-ticket",
+      "sha256": "82044aa2c6bf018bf77d931af662b9e7359d4bbcd52ff1ad40184a50976fc0fa",
+      "front_matter_keys": [
+        "description",
+        "name"
+      ],
+      "description_chars": 711,
+      "instructions_chars": 10192,
+      "oversize": false,
+      "references": [],
+      "assets": []
+    },
+    "itglue-environment-review": {
+      "product": "itglue",
+      "path": "itglue/itglue-environment-review",
+      "sha256": "f2379fa9e46286073ff050da851fadc3cc8b1ddd70e87c0d1bb0433f27fd189a",
+      "front_matter_keys": [
+        "description",
+        "name"
+      ],
+      "description_chars": 686,
+      "instructions_chars": 7107,
+      "oversize": false,
+      "references": [],
+      "assets": []
+    },
+    "itglue-hygiene-check": {
+      "product": "itglue",
+      "path": "itglue/itglue-hygiene-check",
+      "sha256": "abe8654c1ee01d69322cbdc4b83597b56e68f071c68e0a6a40ab3d3ff144e21f",
+      "front_matter_keys": [
+        "description",
+        "name"
+      ],
+      "description_chars": 543,
+      "instructions_chars": 6059,
+      "oversize": false,
+      "references": [],
+      "assets": []
+    },
+    "itglue-organization-overview": {
+      "product": "itglue",
+      "path": "itglue/itglue-organization-overview",
+      "sha256": "c83761ddf1712661bfb01c516c35d3d03269e74cce7db8a2b6c72bf33e2ad583",
+      "front_matter_keys": [
+        "description",
+        "name"
+      ],
+      "description_chars": 727,
+      "instructions_chars": 7249,
+      "oversize": false,
+      "references": [],
+      "assets": []
+    },
+    "itglue-ticket-documentation-finder": {
+      "product": "itglue",
+      "path": "itglue/itglue-ticket-documentation-finder",
+      "sha256": "07f0ef7d141c2678fd9ba408d0409d53a0212ed53323ca3c19d5beae6dd993a8",
+      "front_matter_keys": [
+        "description",
+        "name"
+      ],
+      "description_chars": 686,
+      "instructions_chars": 10272,
+      "oversize": false,
+      "references": [],
+      "assets": []
+    },
+    "itglue-update-docs-from-ticket": {
+      "product": "itglue",
+      "path": "itglue/itglue-update-docs-from-ticket",
+      "sha256": "1fccad4f4157a14495ca0301fef35e7729cc85c45a86e7964620031f2a528575",
+      "front_matter_keys": [
+        "description",
+        "name"
+      ],
+      "description_chars": 709,
+      "instructions_chars": 9470,
+      "oversize": false,
+      "references": [],
+      "assets": []
+    },
+    "drmm-alert-noise-review": {
+      "product": "drmm",
+      "path": "drmm/drmm-alert-noise-review",
+      "sha256": "3b05dc5699691e339aad3dabc90d076451ff796f05eaef41267b6ea9fea28527",
+      "front_matter_keys": [
+        "compatibility",
+        "description",
+        "metadata",
+        "name"
+      ],
+      "description_chars": 1008,
+      "instructions_chars": 17609,
+      "oversize": false,
+      "references": [
+        "connector-notes.md",
+        "example-output.md",
+        "html-report.md",
+        "known-gaps.md",
+        "readme-guide.md"
+      ],
+      "assets": [
+        "report-template.html"
+      ]
+    },
+    "drmm-device-quick-look": {
+      "product": "drmm",
+      "path": "drmm/drmm-device-quick-look",
+      "sha256": "6db68468c5314cbde6d828f3485d0a204191f03418ad4d43b518b3e472281921",
+      "front_matter_keys": [
+        "compatibility",
+        "description",
+        "metadata",
+        "name"
+      ],
+      "description_chars": 981,
+      "instructions_chars": 23940,
+      "oversize": true,
+      "references": [
+        "connector-notes.md",
+        "example-output.md",
+        "html-report.md",
+        "known-gaps.md",
+        "readme-guide.md",
+        "security-and-backup-agents.md"
+      ],
+      "assets": [
+        "report-template.html"
+      ]
+    },
+    "drmm-device-timeline": {
+      "product": "drmm",
+      "path": "drmm/drmm-device-timeline",
+      "sha256": "fc5ab84e8e62061b4087df49b25d606095e7c4d3976e6846dae93adfb427939e",
+      "front_matter_keys": [
+        "compatibility",
+        "description",
+        "metadata",
+        "name"
+      ],
+      "description_chars": 979,
+      "instructions_chars": 18461,
+      "oversize": false,
+      "references": [
+        "connector-notes.md",
+        "example-output.md",
+        "html-report.md",
+        "known-gaps.md",
+        "readme-guide.md"
+      ],
+      "assets": [
+        "report-template.html"
+      ]
+    },
+    "drmm-morning-pulse": {
+      "product": "drmm",
+      "path": "drmm/drmm-morning-pulse",
+      "sha256": "dd33768a1e75d4cff05d81e0ccd8c052f81678c27f3bb3b8d6f2300f969f341e",
+      "front_matter_keys": [
+        "compatibility",
+        "description",
+        "metadata",
+        "name"
+      ],
+      "description_chars": 969,
+      "instructions_chars": 25032,
+      "oversize": true,
+      "references": [
+        "connector-notes.md",
+        "example-output.md",
+        "html-report.md",
+        "known-gaps.md",
+        "overnight-and-data-quality.md",
+        "readme-guide.md"
+      ],
+      "assets": [
+        "report-template.html"
+      ]
+    },
+    "drmm-os-lifecycle": {
+      "product": "drmm",
+      "path": "drmm/drmm-os-lifecycle",
+      "sha256": "e3894baeb6c26b9f95814d6c090a300b772c3a72c5b773e198341a5b16e94fd5",
+      "front_matter_keys": [
+        "compatibility",
+        "description",
+        "metadata",
+        "name"
+      ],
+      "description_chars": 993,
+      "instructions_chars": 13449,
+      "oversize": false,
+      "references": [
+        "example-output.md",
+        "html-report.md",
+        "known-gaps.md",
+        "os-lifecycle.md",
+        "readme-guide.md"
+      ],
+      "assets": [
+        "report-template.html"
+      ]
+    },
+    "drmm-patch-posture": {
+      "product": "drmm",
+      "path": "drmm/drmm-patch-posture",
+      "sha256": "d9d285bdd0e7b9b92e5aba28434b311e0abe437cd8f7484af413dc097da25fe8",
+      "front_matter_keys": [
+        "compatibility",
+        "description",
+        "metadata",
+        "name"
+      ],
+      "description_chars": 902,
+      "instructions_chars": 19956,
+      "oversize": false,
+      "references": [
+        "connector-notes.md",
+        "example-output.md",
+        "html-report.md",
+        "known-gaps.md",
+        "readme-guide.md"
+      ],
+      "assets": [
+        "report-template.html"
+      ]
+    },
+    "drmm-security-coverage-gaps": {
+      "product": "drmm",
+      "path": "drmm/drmm-security-coverage-gaps",
+      "sha256": "5470cdcd68ca38d2986ffd04165396214d056831f4903e3c51247c4676c0f7fb",
+      "front_matter_keys": [
+        "compatibility",
+        "description",
+        "metadata",
+        "name"
+      ],
+      "description_chars": 992,
+      "instructions_chars": 20741,
+      "oversize": true,
+      "references": [
+        "connector-notes.md",
+        "example-output.md",
+        "html-report.md",
+        "known-gaps.md",
+        "readme-guide.md",
+        "vendor-catalogue.md"
+      ],
+      "assets": [
+        "report-template.html"
+      ]
+    },
+    "drmm-software-finder": {
+      "product": "drmm",
+      "path": "drmm/drmm-software-finder",
+      "sha256": "7a5bf48a3bb7d593594d453f84f148c8b90d305644f1b00df50a2ca024f0c9f7",
+      "front_matter_keys": [
+        "compatibility",
+        "description",
+        "metadata",
+        "name"
+      ],
+      "description_chars": 1011,
+      "instructions_chars": 21203,
+      "oversize": true,
+      "references": [
+        "app-version-sources.md",
+        "categories.md",
+        "connector-notes.md",
+        "example-output.md",
+        "html-report.md",
+        "known-gaps.md",
+        "readme-guide.md",
+        "software-lifecycle.md"
+      ],
+      "assets": [
+        "report-template.html"
+      ]
+    },
+    "drmm-stale-and-ghost-devices": {
+      "product": "drmm",
+      "path": "drmm/drmm-stale-and-ghost-devices",
+      "sha256": "37aca148412c4ae8cb47a16473366ca23ff6622217173e9d35cd12152b3c9748",
+      "front_matter_keys": [
+        "compatibility",
+        "description",
+        "metadata",
+        "name"
+      ],
+      "description_chars": 1015,
+      "instructions_chars": 22201,
+      "oversize": true,
+      "references": [
+        "connector-notes.md",
+        "example-output.md",
+        "html-report.md",
+        "known-gaps.md",
+        "readme-guide.md"
+      ],
+      "assets": [
+        "report-template.html"
+      ]
+    }
+  }
+}

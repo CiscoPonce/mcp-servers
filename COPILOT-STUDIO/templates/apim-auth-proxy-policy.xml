@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Reference Azure API Management inbound policy for the Autotask MCP relay.
+
+  Replace the named values before deploying:
+    tenant-id          Entra ID tenant GUID
+    copilot-audience   audience expected from the Copilot Studio connection
+    autotask-username  Autotask API-only user (from Key Vault)
+    autotask-secret    Autotask API secret    (from Key Vault)
+
+  Backend for this API must be https://mcp<zone>.autotask.net/mcp and must not
+  be caller-controlled. Create one API per Autotask zone.
+-->
+<policies>
+  <inbound>
+    <base />
+    <validate-jwt header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized">
+      <openid-config url="https://login.microsoftonline.com/{{tenant-id}}/v2.0/.well-known/openid-configuration" />
+      <audiences>
+        <audience>{{copilot-audience}}</audience>
+      </audiences>
+    </validate-jwt>
+    <set-header name="UserName" exists-action="override">
+      <value>{{autotask-username}}</value>
+    </set-header>
+    <set-header name="Secret" exists-action="override">
+      <value>{{autotask-secret}}</value>
+    </set-header>
+    <set-header name="Content-Type" exists-action="override">
+      <value>application/json</value>
+    </set-header>
+    <set-header name="Accept" exists-action="override">
+      <value>application/json, text/event-stream</value>
+    </set-header>
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>
