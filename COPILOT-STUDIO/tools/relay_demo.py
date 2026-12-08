@@ -155,7 +155,13 @@ def relay_headers(
 
     spec = product(product_name)
     blocked = {h.lower() for h in spec.credential_headers}
-    blocked |= HOP_BY_HOP | {"host", "content-length"}
+    blocked |= HOP_BY_HOP | {
+        "host",
+        "content-length",
+        "authorization",
+        "cookie",
+        "set-cookie",
+    }
 
     headers: dict[str, str] = {}
     for key, value in (incoming or {}).items():

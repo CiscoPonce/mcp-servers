@@ -113,6 +113,8 @@ class HeaderInjectionTests(unittest.TestCase):
             "Content-Type": "application/json",
             "UserName": "attacker",
             "Secret": "attacker",
+            "Authorization": "Bearer caller-token",
+            "Cookie": "session=caller",
             "Host": "evil.example.com",
             "Connection": "keep-alive",
             "x-trace": "keep-me",
@@ -127,6 +129,8 @@ class HeaderInjectionTests(unittest.TestCase):
         self.assertEqual(headers["Secret"], "api-secret")
         self.assertNotIn("Host", headers)
         self.assertNotIn("Connection", headers)
+        self.assertNotIn("Authorization", headers)
+        self.assertNotIn("Cookie", headers)
         self.assertEqual(headers["x-trace"], "keep-me")
 
     def test_drmm_sets_both_headers(self):

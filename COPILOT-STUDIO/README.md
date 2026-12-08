@@ -142,6 +142,8 @@ Use `tools/relay_demo.py` as the behavioural reference, or the APIM policy in
   high-entropy shared secret in the single API-key header);
 - read the Autotask API user and secret from a secret store;
 - **overwrite** `UserName` and `Secret` — never pass through client values;
+- strip the caller's `Authorization` header before forwarding, so the Copilot
+  Studio token cannot leak to Kaseya;
 - forward only to `https://mcp<zone>.autotask.net/mcp`;
 - refuse redirects.
 

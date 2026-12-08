@@ -122,8 +122,10 @@ small enough to review:
    and tenant allowlist. A shared secret in the single API-key header is
    acceptable for a pilot but rotates poorly.
 2. **Overwrite credentials.** Remove `UserName`, `Secret`, `x-drmm-api-key`,
-   `x-drmm-api-secret`, and `x-api-key` from the incoming request. Set them from
-   the secret store.
+   `x-drmm-api-secret`, `x-api-key`, and the caller's `Authorization` header from
+   the incoming request. Set the product credentials from the secret store. The
+   caller's token authenticates the caller to the relay; it must not travel to
+   Kaseya.
 3. **Allowlist the target.** Accept only `https`, default port, path `/mcp`, no
    user information, no query, no fragment, and a host matching the product's
    pattern.
