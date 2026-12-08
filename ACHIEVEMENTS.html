@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kaseya MCP Servers — Copilot Studio Integration: Autotask PSA</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         margin: 0; background: #f6f7f9; color: #1f2430; }
+  header { background: #1b2a4a; color: #fff; padding: 32px 24px; }
+  header h1 { margin: 0 0 8px; font-size: 26px; }
+  header p { margin: 0; opacity: .85; }
+  main { max-width: 900px; margin: 24px auto; padding: 0 16px 48px; }
+  section { background: #fff; border: 1px solid #dde1e8; border-radius: 8px;
+            padding: 20px 24px; margin-bottom: 20px; }
+  h2 { margin-top: 0; font-size: 20px; border-bottom: 2px solid #e3e7ee; padding-bottom: 8px; }
+  h3 { font-size: 16px; margin-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  th, td { border: 1px solid #d5dae3; padding: 8px 10px; text-align: left; font-size: 14px; }
+  th { background: #eef1f6; }
+  code { background: #eef1f6; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  ul, ol { line-height: 1.6; }
+  .banner { background: #fff8e6; border: 1px solid #ffe082; border-radius: 6px;
+            padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+  footer { text-align: center; color: #6b7280; font-size: 13px; padding: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kaseya MCP Servers — Copilot Studio Integration (Autotask PSA)</h1>
+  <p>Community contribution. Autotask is the only active product for this phase.</p>
+</header>
+<main>
+  <div class="banner">
+    Kaseya certifies its MCP servers for Claude Desktop and Claude Code only.
+    Under the Pre-Release Terms §4(d), Copilot Studio is not a supported AI
+    service. This integration is community-supported, not Kaseya-supported.
+  </div>
+
+  <section>
+    <h2>Objective</h2>
+    <p>Only the Autotask PSA path is in scope for this phase. IT Glue and Datto RMM
+    material is retained in the tree but explicitly deferred.</p>
+  </section>
+
+  <section>
+    <h2>What was achieved</h2>
+    <h3>1. plan.md rewritten Autotask-first</h3>
+    <ul>
+      <li>Explicit phase scope: <strong>Autotask PSA only</strong>.</li>
+      <li>Autotask profile: endpoint, zone derivation, two-header auth (`UserName` + `Secret`), Integration Vendor <code>Autotask - MCP</code>, skills and tools.</li>
+      <li>Autotask relay contract, security guardrails, local smoke test, tenant checklist.</li>
+      <li>IT Glue and Datto RMM moved to a "Deferred products" section, with the five oversized Datto skill sizes preserved.</li>
+      <li>Corrections table kept (first-draft false claims remain traceable).</li>
+    </ul>
+    <h3>2. Docs reordered Autotask-first</h3>
+    <ul>
+      <li><code>COPILOT-STUDIO/README.md</code> — Autotask quickstart: API user → local relay → real-credential smoke → APIM → Copilot Studio → skills → tenant checklist.</li>
+      <li><code>COPILOT-STUDIO/ARCHITECTURE.md</code> — relay contract and trust boundaries.</li>
+      <li><code>COPILOT-STUDIO/TROUBLESHOOTING.md</code> — Autotask-first symptoms and fixes.</li>
+      <li><code>templates/agent-instructions.md</code> — Autotask-specific, read-only by default.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Autotask relay and smoke client (new)</h2>
+    <p><code>tools/autotask_relay_server.py</code> — dependency-free local relay:</p>
+    <ul>
+      <li>Env config: <code>AUTOTASK_ZONE</code>/<code>AUTOTASK_TARGET</code>, <code>AUTOTASK_USERNAME</code>, <code>AUTOTASK_SECRET</code>, <code>RELAY_API_KEY</code>, optional <code>RELAY_PORT</code>, <code>RELAY_HOST</code>, <code>RELAY_TIMEOUT</code>, <code>RELAY_ALLOW_ANONYMOUS</code>, <code>RELAY_ALLOW_INSECURE_TARGET</code>, <code>RELAY_QUIET</code>.</li>
+      <li>Caller auth via <code>x-relay-key</code> (constant-time compare).</li>
+      <li>Overwrites <code>UserName</code>/<code>Secret</code>, strips the caller's <code>Authorization</code>, forwards <code>Mcp-Session-Id</code>, refuses redirects, pins one Autotask zone, 2 MB body cap, <code>/health</code> without secrets, logs method/path/status only.</li>
+    </ul>
+    <p><code>tools/autotask_smoke.py</code> — runs <code>initialize</code> → <code>notifications/initialized</code> → <code>tools/list</code>, parses JSON and <code>text/event-stream</code> replies, never prints credentials, supports <code>--direct</code> troubleshooting mode.</p>
+    <p>Makefile gained <code>relay</code>, <code>smoke</code>, and <code>package-autotask</code> targets.</p>
+  </section>
+
+  <section>
+    <h2>Corrected Autotask tool names</h2>
+    <p>Real MCP tool names (from the upstream skill sources) use underscores. Hyphenated names and the invented <code>search-entities</code>/<code>count-entities</code> were removed everywhere, and the doc tests now forbid them.</p>
+    <table>
+      <tr><th>Read tools</th><th>Write tools</th></tr>
+      <tr><td><code>get_ticket</code>, <code>search_tickets</code>, <code>get_entity</code>, <code>query_entity</code>, <code>describe_entity</code></td>
+      <td><code>add_ticket_note</code>, <code>create_entity</code>, <code>update_entity</code>, <code>delete_entity</code></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Verification</h2>
+    <ul>
+      <li><code>make validate</code> — pass (17 skills: 2 Autotask, 6 IT Glue, 9 Datto RMM; 5 deferred oversize warnings).</li>
+      <li><code>make test</code> — <strong>84 tests, OK</strong>.</li>
+      <li><code>python3 tools/build_manifest.py --check</code> — up to date.</li>
+      <li><code>make package-autotask</code> — <code>dist/kaseya-autotask.zip</code>: 9 files (2 SKILL.md + 7 references), no <code>.claude-plugin/</code>.</li>
+      <li>CLI exercise against a mock upstream: <code>/health</code> OK, smoke handshake OK (server <code>mock-autotask/1.0</code>, protocol <code>2026-07-28</code>, session present, 3 tools), wrong relay key → HTTP 401 and exit 1.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Commits (branch <code>copilot-studio</code>)</h2>
+    <ul>
+      <li><code>b254a73</code> docs: correct Copilot Studio integration plan</li>
+      <li><code>d4d3d3d</code> feat(copilot-studio): add skill packages, relay reference, and tests</li>
+      <li><code>059cf50</code> fix(copilot-studio): strip caller authorization at the relay</li>
+      <li><code>26bfd1a</code> feat(copilot-studio): add local Autotask relay and smoke client</li>
+      <li><code>7d2dd50</code> docs: focus Copilot Studio integration on Autotask PSA</li>
+      <li><code>4df9007</code> test(copilot-studio): cover Autotask relay, smoke client, and scope</li>
+      <li><code>39a9ec7</code> docs: correct Autotask tool names to the upstream underscore forms</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Deferred</h2>
+    <ul>
+      <li>IT Glue — OAuth registration, redirect URIs.</li>
+      <li>Datto RMM — undocumented endpoint; five oversized skills preserved (25,032 / 23,940 / 22,201 / 21,203 / 20,741 chars).</li>
+      <li>Live Autotask / Copilot Studio tenant test requires your credentials and Microsoft 365 tenant.</li>
+    </ul>
+  </section>
+</main>
+<footer>Generated 2026-12-08 · See COPILOT-STUDIO/README.md for the manual tenant checklist.</footer>
+</body>
+</html>
