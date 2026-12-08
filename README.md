@@ -13,6 +13,22 @@
 
 **Find the official Kaseya Model Context Protocol (MCP) servers, tools, and skills for MSP and IT operations builders.**
 
+## 🎯 Focus of this fork: Autotask PSA ↔ Microsoft Copilot Studio
+
+**This fork exists for one priority: connecting Autotask PSA to Microsoft Copilot Studio.**
+
+| | |
+|---|---|
+| **Active product** | Autotask PSA only |
+| **Deferred** | IT Glue and Datto RMM — retained from upstream, not part of this fork's scope |
+| **How it works** | Copilot Studio agent → Streamable HTTP MCP → small credential relay (injects `UserName` + `Secret`) → hosted Autotask MCP server (`https://mcp<zone>.autotask.net/mcp`) |
+| **Status** | Built and locally verified: runnable relay, end-to-end smoke client, 2 Autotask skill packages, 84 passing tests. Live tenant test pending real Autotask credentials. |
+| **Start here** | [COPILOT-STUDIO/README.md](COPILOT-STUDIO/README.md) (quickstart) · [ACHIEVEMENTS.html](ACHIEVEMENTS.html) (what was achieved) |
+
+Everything below is upstream Kaseya documentation, kept for reference.
+
+---
+
 ## Overview
 
 This repo provides Kaseya MCP servers that can be used to connect any AI tool of choice to the Kaseya Platform. Our MCP servers have been officially certified for Claude Desktop and Claude Code so far.
@@ -58,6 +74,7 @@ This repo is for:
 
 ## Table of Contents
 
+0. [🎯 Focus of this fork: Autotask PSA ↔ Microsoft Copilot Studio](#-focus-of-this-fork-autotask-psa--microsoft-copilot-studio) · [COPILOT-STUDIO/ quickstart](COPILOT-STUDIO/README.md) · [ACHIEVEMENTS.html](ACHIEVEMENTS.html)
 1. [Getting Started](#getting-started)
 2. [Supported Clients](#supported-clients)
 3. [Supported Products and Tools](#supported-products-and-tools)
