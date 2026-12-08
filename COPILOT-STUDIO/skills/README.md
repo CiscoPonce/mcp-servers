@@ -1,5 +1,9 @@
 # Skill packaging
 
+> **Active scope: Autotask PSA.** The Autotask skills are the current
+> deliverable. IT Glue and Datto RMM skills are retained as deferred reference
+> material with the same packaging rules.
+
 These directories are copied from the upstream Kaseya plugin archives:
 
 | Source archive | Update command |
@@ -63,13 +67,13 @@ a skill subset and records:
 - retained `references/` and `assets/` files;
 - the documented limits used for validation.
 
-| Agent | Skills | Readiness |
+| Agent | Skills | Status |
 |---|---|---|
-| `kaseya-autotask` | `autotask-briefing`, `autotask-guarded-changes` | Ready |
-| `kaseya-itglue` | all 6 IT Glue skills | Ready |
-| `kaseya-drmm-core` | `drmm-patch-posture`, `drmm-os-lifecycle`, `drmm-device-timeline`, `drmm-alert-noise-review` | Ready |
-| `kaseya-drmm-triage` | `drmm-morning-pulse`, `drmm-device-quick-look` | Requires trim |
-| `kaseya-drmm-hygiene` | `drmm-security-coverage-gaps`, `drmm-software-finder`, `drmm-stale-and-ghost-devices` | Requires trim |
+| `kaseya-autotask` | `autotask-briefing`, `autotask-guarded-changes` | **Active — ready** |
+| `kaseya-itglue` | all 6 IT Glue skills | Deferred — ready |
+| `kaseya-drmm-core` | `drmm-patch-posture`, `drmm-os-lifecycle`, `drmm-device-timeline`, `drmm-alert-noise-review` | Deferred — ready |
+| `kaseya-drmm-triage` | `drmm-morning-pulse`, `drmm-device-quick-look` | Deferred — requires trim |
+| `kaseya-drmm-hygiene` | `drmm-security-coverage-gaps`, `drmm-software-finder`, `drmm-stale-and-ghost-devices` | Deferred — requires trim |
 
 `ready` means every skill is at or below 20,000 instruction characters, the
 agent has at most 8 skills, and `tools/package_agents.py` will build it without
@@ -88,7 +92,8 @@ truncated.
 ```bash
 python3 tools/build_manifest.py          # regenerate manifest.json
 python3 tools/validate_skills.py         # validate + report
-python3 tools/package_agents.py          # ready agents → dist/
+python3 tools/package_agents.py kaseya-autotask   # active deliverable
+python3 tools/package_agents.py          # all ready agents → dist/
 python3 tools/package_agents.py --all --allow-oversize
 ```
 
