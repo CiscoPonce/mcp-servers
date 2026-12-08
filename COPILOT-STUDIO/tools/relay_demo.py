@@ -197,13 +197,18 @@ def post_mcp(
     body: bytes,
     headers: dict[str, str],
     *,
+    method: str = "POST",
     timeout: float = 30.0,
     require_https: bool = True,
 ) -> tuple[int, dict[str, str], bytes]:
-    """POST one MCP message. Redirects are returned, never followed.
+    """Send one MCP message. Redirects are returned, never followed.
 
     A followed redirect would forward custom credential headers to the redirect
     target, because generic HTTP clients only strip ``Authorization``.
+
+    ``method`` is normally ``POST``. Streamable HTTP also allows ``GET`` to open
+    a server-to-client stream and ``DELETE`` to end a session, so the runnable
+    relay forwards those too.
     """
 
     parts = urlsplit(target)
@@ -223,7 +228,7 @@ def post_mcp(
         path += "?" + parts.query
 
     try:
-        conn.request("POST", path, body=body, headers=headers)
+        conn.request(method, path, body=body, headers=headers)
         response = conn.getresponse()
         payload = response.read()
         return response.status, dict(response.getheaders()), payload
