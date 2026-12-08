@@ -31,6 +31,10 @@ FORBIDDEN = [
     (re.compile(r"expects OAuth 2\.0/2\.1 rather than", re.I), "wrong MCP auth claim"),
     (re.compile(r"needs? (?:a )?remote wrapper|Needs Remote Wrapper", re.I), "wrong Datto RMM wrapper claim"),
     (re.compile(r"SSE was removed after August 2025", re.I), "stale SSE wording"),
+    (re.compile(
+        r"\b(add-ticket-note|search-entities|describe-entity|query-entity|count-entities"
+        r"|get-entity|search-tickets|get-ticket|create-entity|update-entity|delete-entity)\b"
+    ), "hyphenated tool name; real Autotask tool names use underscores"),
 ]
 
 REQUIRED = {
@@ -72,7 +76,7 @@ REQUIRED = {
         r"Mcp-Session-Id",
     ],
     "TROUBLESHOOTING.md": [
-        r"add-ticket-note",
+        r"add_ticket_note",
         r"no granular\s+\"Add\" permission",
         r"Integration\s+Alliance\s+Agreement",
     ],

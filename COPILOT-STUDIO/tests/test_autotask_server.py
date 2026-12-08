@@ -67,7 +67,7 @@ class _MockUpstream(BaseHTTPRequestHandler):
             }
         elif method == "tools/list":
             result = {
-                "tools": [{"name": "get_ticket"}, {"name": "add-ticket-note"}]
+                "tools": [{"name": "get_ticket"}, {"name": "add_ticket_note"}]
             }
         else:
             result = {}
@@ -370,7 +370,7 @@ class SmokeIntegrationTests(unittest.TestCase):
         self.assertEqual(summary["server"], "mock-autotask/1.0")
         self.assertEqual(summary["protocol"], "2026-07-28")
         self.assertTrue(summary["session"])
-        self.assertEqual(summary["tools"], ["get_ticket", "add-ticket-note"])
+        self.assertEqual(summary["tools"], ["get_ticket", "add_ticket_note"])
         self.assertEqual(len(up.requests), 3)
         for request in up.requests:
             self.assertEqual(request["headers"]["UserName"], API_USER)

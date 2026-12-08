@@ -208,9 +208,9 @@ directories including `references/`, and it excludes `.claude-plugin/`.
 
 Start from `templates/agent-instructions.md`. At minimum:
 
-- **Human in the loop.** Require explicit confirmation before `add-ticket-note`
+- **Human in the loop.** Require explicit confirmation before `add_ticket_note`
   or any create, update, delete, or assignment action. Show the exact note text.
-- **Read-only by default.** Disable `add-ticket-note` in Copilot Studio unless
+- **Read-only by default.** Disable `add_ticket_note` in Copilot Studio unless
   the deployment is explicitly write-enabled.
 - **No secrets in prompts.** Never put API keys, secrets, or bearer tokens in
   agent instructions, topics, or knowledge.
@@ -221,7 +221,7 @@ Start from `templates/agent-instructions.md`. At minimum:
 - **One client at a time.** Do not run "all clients" queries.
 
 Autotask has no granular "Add" permission for Ticket Notes, so a read-only
-security level can still create notes. Disable `add-ticket-note` explicitly at
+security level can still create notes. Disable `add_ticket_note` explicitly at
 the tool-permission layer. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ### 8. Manual tenant checklist

@@ -33,7 +33,7 @@ connected MCP tools and skills.
 
 ## Writes and approvals
 
-- This agent is **read-only by default**. Do not call `add-ticket-note` or any
+- This agent is **read-only by default**. Do not call `add_ticket_note` or any
   create, update, delete, or assignment tool unless the deployment has enabled
   it.
 - Before any write, show the exact change — including the full note text — and

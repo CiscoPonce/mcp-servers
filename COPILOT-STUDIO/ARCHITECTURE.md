@@ -113,11 +113,11 @@ attribution logging.
 
 | Threat | Mitigation |
 |---|---|
-| Prompt injection in a ticket note or company name | Human approval for `add-ticket-note`; narrow tool permissions; disable web search; treat retrieved text as data |
+| Prompt injection in a ticket note or company name | Human approval for `add_ticket_note`; narrow tool permissions; disable web search; treat retrieved text as data |
 | Credential exfiltration through a crafted URL | Relay target allowlist; no user-controlled host; no redirects |
 | Credential leakage in prompts or knowledge | Never put secrets in instructions; keep them in the relay/vault |
 | Over-broad access | Dedicated API-only user; least-privilege security level |
-| Silent write from a "read-only" user | Autotask has no granular Add permission for Ticket Notes; disable `add-ticket-note` explicitly |
+| Silent write from a "read-only" user | Autotask has no granular Add permission for Ticket Notes; disable `add_ticket_note` explicitly |
 | Cross-client data blending | One client per request; do not run "all clients" queries |
 | Runaway API usage | Add relay rate limits; skills already limit calls |
 | Stale or misleading output | Skills report what was and was not checked; retain that behaviour |
@@ -144,7 +144,7 @@ server → agent: ticket data
 Technician → agent: "Add a note to ticket T2026.123"
 agent → technician: proposed note text + confirmation prompt
 technician → agent: approve
-agent → relay → Autotask MCP: tools/call add-ticket-note
+agent → relay → Autotask MCP: tools/call add_ticket_note
 server → product: create note under API user
 agent → technician: result + link
 ```

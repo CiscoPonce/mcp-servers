@@ -53,6 +53,7 @@ excludes this marked block.
 | Convert skills to single files such as `itglue-doc-lookup.md` | Those skills do not exist. Upstream ships 17 skills as **directories** with `references/` and `assets/`. Flattening breaks them. |
 | Official Copilot Studio support targeted for Q2 2027 | No such commitment exists in the repo or public Kaseya material. Removed. |
 | Citation: `LICENSE.md` (Pre-Release Terms, §6A) | §6A lives in `GOVERNANCE/MCP-PRERELEASE-TERMS.md`; `LICENSE.md` is Apache 2.0 for docs/skills. |
+| Autotask tool names are hyphenated (`search-entities`, `add-ticket-note`) | Real Autotask tool names use underscores; `search-entities` and `count-entities` do not exist. |
 <!-- END CORRECTIONS TABLE -->
 
 ---
@@ -69,7 +70,7 @@ excludes this marked block.
 | Integration tracking | Integration Vendor **`Autotask - MCP`** on the API user |
 | Skills | `autotask-briefing` (11,866 chars), `autotask-guarded-changes` (5,671 chars) |
 | Read tools used | `get_ticket`, `search_tickets`, `get_entity`, `query_entity`, `describe_entity` |
-| Write tool guarded | `add-ticket-note` |
+| Write tools guarded | `add_ticket_note`, `create_entity`, `update_entity`, `delete_entity` |
 
 ### 2.1 Deriving the zone
 
@@ -166,9 +167,9 @@ right first product.
 ## 4. Security, governance, and operational guardrails
 
 - **Human-in-the-loop.** Require explicit technician confirmation before
-  `add-ticket-note` or any other create, update, delete, or assignment action.
+  `add_ticket_note` or any other create, update, delete, or assignment action.
   Show the exact note text first.
-- **Read-only by default.** Disable `add-ticket-note` in Copilot Studio unless
+- **Read-only by default.** Disable `add_ticket_note` in Copilot Studio unless
   the deployment is explicitly write-enabled. Autotask has **no granular "Add"
   permission** for Ticket Notes, so a "read-only" security level can still
   create them. See §5.
@@ -202,7 +203,7 @@ right first product.
 **closed as completed on 2026-11-03**. Its headline visibility bug is fixed.
 The observation that Autotask exposes no granular Add permission for Ticket
 Notes remains valid, so a read-only deployment must still disable
-`add-ticket-note` at the tool-permission layer.
+`add_ticket_note` at the tool-permission layer.
 
 ---
 
@@ -373,7 +374,7 @@ tenant.
 2. **API-key roadmap.** The upstream README states OAuth 2.1 is IT Glue only and
    "not available yet for Autotask." There is no public date. Do not promise
    one.
-3. **`add-ticket-note` permission.** Confirm whether Kaseya plans a granular
+3. **`add_ticket_note` permission.** Confirm whether Kaseya plans a granular
    Ticket Note permission. Until then, disable the tool for read-only agents.
 4. **Directory placement.** There is no `docs/` convention. A top-level
    `COPILOT-STUDIO/` matches existing product folders. Open an issue or

@@ -63,7 +63,7 @@ output.
 ## The agent writes when it should not
 
 1. Confirm the MCP tool itself is disabled in **Tools** for read-only agents.
-2. For Autotask, disable `add-ticket-note` explicitly. Autotask has no granular
+2. For Autotask, disable `add_ticket_note` explicitly. Autotask has no granular
    "Add" permission for Ticket Notes, so a read-only security level can still
    create notes.
 3. Set every mutating tool to require approval.

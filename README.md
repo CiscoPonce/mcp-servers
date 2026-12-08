@@ -355,17 +355,15 @@ Follow this approach as you explore tools and skills with MCP servers:
 
 | Tool | Operation | Description |
 | --- | --- | --- |
-| **search-entities** | Read | Find the Autotask entity name that matches a plain-language description. |
-| **describe-entity** | Read | Return the live field schema: field names, data types, flags, picklist values, and supported operators. |
-| **query-entity** | Read | Query an entity with filters, one `anyOf` group, fields, and a limit. Return rows in identifier (ID) order, with a `nextPage` hint. |
-| **count-entities** | Read | Count rows that match the filters, without fetching them. |
-| **get-entity** | Read | Get one row by numeric ID. Return `found: false` if no row has that ID. |
-| **search-tickets** | Read | Search tickets by company, status, title, assignment, and date. No query DSL needed. Default to open tickets. |
-| **get-ticket** | Read | Get one ticket by ID, with full detail in ticket vocabulary. |
-| **create-entity** | Write | Create a row, read it back, and return it enriched. Do not resend the create request to check whether it worked. |
-| **update-entity** | Write | Update one row by ID, read it back, and return it enriched. |
-| **delete-entity** | Write | Permanently delete one row. Only working rows and link rows accept a delete — business records never do. |
-| **add-ticket-note** | Write | Add a note to an existing ticket. Return the note, read back and enriched. |
+| **search_tickets** | Read | Search tickets by company, status, title, assignment, and date. No query DSL needed. Default to open tickets. |
+| **get_ticket** | Read | Get one ticket by ID, with full detail in ticket vocabulary. |
+| **query_entity** | Read | Query an entity with filters, one `anyOf` group, fields, and a limit. Return rows in identifier (ID) order, with a `nextPage` hint. |
+| **get_entity** | Read | Get one row by numeric ID. Return `found: false` if there is no match. |
+| **describe_entity** | Read | Return the live field schema: field names, data types, flags, picklist values, and supported operators. |
+| **create_entity** | Write | Create a row, read it back, and return it enriched. Do not resend the create request to check whether it worked. |
+| **update_entity** | Write | Update one row by ID, read it back, and return it enriched. |
+| **delete_entity** | Write | Permanently delete one row. Only working rows and link rows accept a delete — business records never do. |
+| **add_ticket_note** | Write | Add a note to an existing ticket. Return the note, read back and enriched. |
 
 See [Autotask Documentation](AUTOTASK/Autotask-Skills-documentation.md#entities) to see which entities are included in MCP servers.
 
