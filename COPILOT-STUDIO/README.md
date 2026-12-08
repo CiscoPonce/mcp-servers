@@ -15,7 +15,8 @@
 > customer that engages you is permitted.
 
 This package connects the hosted **Autotask PSA** MCP server to a Microsoft
-Copilot Studio agent. **Autotask is the only supported path in this phase.**
+Copilot Studio agent. **The main priority of this fork is the Autotask ↔
+Copilot Studio sync.** Autotask is the only supported path in this phase.
 IT Glue and Datto RMM material is retained but deferred — see
 [Deferred products](#deferred-it-glue-and-datto-rmm).
 

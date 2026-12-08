@@ -1,3 +1,14 @@
+> [!IMPORTANT]
+> **This fork's main priority: connecting Autotask PSA to Microsoft Copilot Studio.**
+> Everything in this fork is organized around one deliverable — syncing Autotask
+> PSA with Copilot Studio agents via the hosted Autotask MCP server and a small
+> credential relay. Start at [COPILOT-STUDIO/README.md](COPILOT-STUDIO/README.md)
+> and see [ACHIEVEMENTS.html](ACHIEVEMENTS.html) for a status summary.
+> IT Glue and Datto RMM material below is retained from upstream but **deferred** —
+> not part of this fork's current scope. This is a community-supported effort:
+> Kaseya certifies its MCP servers for Claude clients only (Pre-Release Terms
+> §4(d)); do not present it as an official Kaseya product.
+
 # Kaseya Readme - MCP servers and skills
 
 **Find the official Kaseya Model Context Protocol (MCP) servers, tools, and skills for MSP and IT operations builders.**
