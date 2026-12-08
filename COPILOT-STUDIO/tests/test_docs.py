@@ -53,6 +53,11 @@ REQUIRED = {
         r"§6A",
         r"Integration\s+Alliance\s+Agreement",
         r"Autotask - MCP",
+        r"x-relay-key",
+        r"autotask_relay_server\.py",
+        r"autotask_smoke\.py",
+        r"make relay",
+        r"make smoke",
     ],
     "ARCHITECTURE.md": [
         r"Streamable HTTP",
@@ -63,6 +68,8 @@ REQUIRED = {
         r"UserName",
         r"Secret",
         r"redirect",
+        r"x-relay-key",
+        r"Mcp-Session-Id",
     ],
     "TROUBLESHOOTING.md": [
         r"add-ticket-note",
@@ -110,6 +117,20 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("no such commitment", text.lower())
         self.assertNotIn("Official support targeted", text)
         self.assertNotIn("Low (Needs Remote Wrapper)", text)
+
+    def test_plan_prioritizes_autotask(self):
+        text = (REPO / "plan.md").read_text(encoding="utf-8")
+        autotask = text.index("## 2. Autotask PSA integration profile")
+        deferred = text.index("## 7. Deferred products")
+        self.assertLess(autotask, deferred)
+        self.assertIn("**Scope of this phase:** **Autotask PSA only**", text)
+
+    def test_readme_prioritizes_autotask(self):
+        text = (STUDIO / "README.md").read_text(encoding="utf-8")
+        autotask = text.index("## Autotask PSA quickstart")
+        deferred = text.index("## Deferred: IT Glue and Datto RMM")
+        self.assertLess(autotask, deferred)
+        self.assertLess(autotask, text.index("## Local validation"))
 
     def test_plan_oversize_numbers_match_manifest(self):
         from skilllib import build_manifest
